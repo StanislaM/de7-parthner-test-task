@@ -5,6 +5,7 @@
 @import './css/components/input.css';
 @import './css/components/select.css';
 @import './css/components/table.css';
+@import './css/components/status-chip.css';
 
 @import './css/sections/header.css';
 @import './css/sections/remains.css';
