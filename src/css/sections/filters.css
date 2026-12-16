@@ -1,0 +1,23 @@
+.filters {
+  
+  .filters__wrapper {
+    width: 100%;
+    display: flex;
+    column-gap: 12px;
+    align-items: end;
+  }
+
+  .filters__title {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .filters__item:nth-child(1) {
+    flex-grow: 1;
+  }
+
+  .filters__categories {
+    width: 250px;
+    flex-shrink: 0;
+  }
+}
