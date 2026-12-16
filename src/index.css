@@ -34,3 +34,7 @@
   --radius-control: 8px;
   --control-h: 44px;
 }
+
+* {
+  font-family: var(--font-mono);
+}
