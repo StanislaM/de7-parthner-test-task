@@ -1,5 +1,6 @@
 .loader {
   margin-inline: auto;
+  margin-top: 32px;
   max-width: 425px;
   border-radius: var(--radius-card);
   background-color: var(--surface);

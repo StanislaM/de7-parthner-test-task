@@ -2,18 +2,23 @@ import { fetchData } from "./api.js";
 import Loader from "./components/loader.js";
 
 export default async function init() {
-
-  const root = document.querySelector('#root');
+  const root = document.querySelector("#root");
 
   const loader = new Loader();
-  root.insertAdjacentHTML('beforeend', loader.render())
+  root.appendChild(loader.render());
 
-  const [products, categories, suppliers] = await Promise.all([
+  let err = null;
+  const res = await Promise.all([
     fetchData("Products"),
     fetchData("Categories"),
     fetchData("Suppliers"),
-  ]);
+  ]).catch((e) => {
+    err = e;
+  });
 
+  if (err) {
+    return console.log(err);
+  }
 
-  console.log(products)
+  const [products, categories, suppliers] = res;
 }

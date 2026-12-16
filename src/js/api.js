@@ -1,7 +1,7 @@
 const API_ENDPOINT = "https://services.odata.org/V4/Northwind/Northwind.svc";
 
 export async function fetchData(entitySet) {
-  
+
   let url = `${API_ENDPOINT}/${entitySet}`;
   const rows = [];
 
