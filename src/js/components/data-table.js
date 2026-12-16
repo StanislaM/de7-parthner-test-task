@@ -1,4 +1,10 @@
 export default class DataTable {
+  constructor(products, categories, suppliers) {
+    this.products = products;
+    this.categories = categories;
+    this.suppliers = suppliers;
+  }
+
   render = () => {
     const el = document.createElement("section");
     el.className = "section data-table";

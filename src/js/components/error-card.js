@@ -1,4 +1,8 @@
 export default class ErrorCard {
+  constructor(errorMessage) {
+    this.errorMessage = errorMessage;
+  }
+
   render = () => {
     const el = document.createElement("div");
     el.className = "error-card";
@@ -9,8 +13,7 @@ export default class ErrorCard {
 
       <span class="error-card__title">Не вдалося завантажити дані</span>
       <p class="error-card__description">
-        Сервіс Northwind не відповів. Перевірте підключення до інтернету й
-        спробуйте ще раз.
+        ${this.errorMessage}
       </p>
 
       <button class="button button_secondary error-card__button">
