@@ -3,6 +3,7 @@
 @import './css/button.css';
 
 @import './css/sections/header.css';
+@import './css/sections/remains.css';
 
 
 
@@ -47,9 +48,19 @@
 
 body {
   background-color: var(--bg);
+  color: var(--ink);
 }
 
 .container {
   width: 1200px;
   margin-inline: auto;
 }
+
+.main {
+  padding-block: 32px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  row-gap: 24px;
+}
+

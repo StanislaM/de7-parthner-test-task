@@ -1,0 +1,17 @@
+.remains {
+  .remains__header {
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .remains__description {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .remains__wrapper {
+    margin-top: 24px;
+    display: flex;
+    row-gap: 16px;
+  }
+}
