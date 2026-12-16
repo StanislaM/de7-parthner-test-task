@@ -19,7 +19,7 @@
   }
 }
 
-.remains__item_required {
+.remains__item_reorder {
   background-color: var(--reorder-bg);
   color: var(--reorder-fg);
   border-color: var(--reorder-border);
