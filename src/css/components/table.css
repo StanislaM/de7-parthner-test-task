@@ -1,0 +1,34 @@
+.table {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+
+  /* reset.css collapses borders; rounded corners need separate borders */
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.table__th {
+  padding: 14px 16px;
+  background-color: var(--surface-muted);
+  border-bottom: 1px solid var(--line);
+
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--ink-2);
+}
+
+.table__th_numeric {
+  text-align: right;
+}
+
+.table__th_sortable::after {
+  content: '↕';
+  margin-left: 4px;
+}
