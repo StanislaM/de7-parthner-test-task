@@ -1,0 +1,15 @@
+# AI_NOTES.md
+
+## Agents used
+
+- **Claude / Opus 5.5**
+- **Claude Code**
+
+## AI tasks
+
+| Task                    | Prompt                                                                                                                                                                                                                          | Response          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| Generate desing mockup  | I've received test task for my job application, please draw design mockup for this web application. All app details can be found inside attached file under third headline "3. Вебзастосунок"                                   | `./docs/design/*` |
+| Generate CLAUDE.md file | Generate short CLAUDE.md file for this project. I write most of the code, if i ask you to write, for non trivial tasks make plan first then i'll approve it. I will also check all code you write + `Тестове завдання_v1.1 (1)` | `./CLAUDE.md`     |
+
+## Mistakes
