@@ -8,7 +8,37 @@
   <link rel="stylesheet" href="./src/index.css">
 </head>
 <body>
-  <h1 style="font-size: 60px;">Hello</h1>
+  
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header__wrapper">
+        <!-- Header info -->
+        <div class="header__info">
+          <img class="header__logo" src="./src/assets/icons/logo.svg" alt="logo">
+          <!-- Header titles -->
+          <div class="header__info-wrapper">
+            <h3 class="header__title">
+              Монітор складських залишків
+            </h3>
+            <p class="header__subtitle">
+              Northwind OData · Products, Categories, Suppliers
+            </p>
+          </div>
+        </div>
+
+        <!-- Header actions -->
+        <div class="header__actions">
+          <span class="header__updated-at" id="updated-at">Оновлено о 14:32</span>
+          <button class="button header__button" id="update-button">
+            <img src="./src/assets/icons/reload.svg" alt="update">
+            Оновити
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  
   <script src="./src/index.js" type="module"></script>
 </body>
 </html>
