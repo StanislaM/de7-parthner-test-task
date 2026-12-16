@@ -20,4 +20,20 @@
     width: 250px;
     flex-shrink: 0;
   }
+
+  .filters__searchbar {
+    position: relative;    
+
+    img {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    input {
+      width: 100%;
+      padding-left: 38px;
+    }
+  }
 }
