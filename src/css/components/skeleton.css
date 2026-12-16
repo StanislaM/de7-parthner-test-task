@@ -1,0 +1,32 @@
+.skeleton {
+  min-width: 100px;
+  flex-grow: 0.5;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: var(--skeleton);
+
+  animation: pulse ease-in-out infinite both 2s;
+}
+
+.skeleton_xl {
+  flex-grow: 1;
+}
+
+.skeleton_sm {
+  flex-grow: 0.25;
+}
+
+
+@keyframes pulse {
+  0% {
+    opacity: 100%;
+  }
+
+  50% {
+    opacity: 50%;
+  }
+
+  100% {
+    opacity: 100%;
+  }
+}

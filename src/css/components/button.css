@@ -1,0 +1,40 @@
+.button {
+  padding-inline: 14px;
+  height: var(--control-h);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+
+  display: flex; 
+  align-items: center;
+  column-gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: 0.2s all;
+}
+
+.button:hover {
+  opacity: 85%;
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.button_outline {
+  background-color: transparent;
+  border: 2px solid var(--line-strong);
+}
+
+.button_outline:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.button_outline:active {
+  transform: scale(0.95);
+}
+
+.button_secondary {
+  background-color: var(--ink);
+  color: #fff;
+}

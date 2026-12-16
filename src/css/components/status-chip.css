@@ -1,0 +1,36 @@
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Dot before the text, takes the chip's text color */
+.status-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.status-chip_ok {
+  background-color: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+.status-chip_reorder {
+  background-color: var(--reorder-chip);
+  color: var(--reorder-fg);
+}
+
+.status-chip_off {
+  background-color: var(--off-bg);
+  color: var(--off-fg);
+}

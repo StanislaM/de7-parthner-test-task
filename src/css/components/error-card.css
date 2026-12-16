@@ -1,0 +1,35 @@
+.error-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-inline: auto;
+  margin-top: 32px;
+  max-width: 425px;
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  padding: 40px;
+
+  .error-card__icon {
+    padding: 8px;
+    border-radius: 100%;
+    background-color: var(--error-bg);
+  }
+
+  .error-card__title {
+    margin-top: 12px;
+    font-weight: 700;
+  }
+
+  .error-card__description {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .error-card__button {
+    margin-top: 12px;
+  }
+}

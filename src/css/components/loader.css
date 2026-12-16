@@ -1,0 +1,29 @@
+.loader {
+  margin-inline: auto;
+  margin-top: 32px;
+  max-width: 425px;
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+
+  .loader__status {
+    font-size: 14px;
+    color: var(--muted);
+
+    display: flex;
+    align-items: center;
+
+    img {
+      height: 18px;
+      margin-right: 8px;
+    }
+  }
+
+  .loader__skeletons {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

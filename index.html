@@ -8,7 +8,260 @@
   <link rel="stylesheet" href="./src/index.css">
 </head>
 <body>
-  <h1 style="font-size: 60px;">Hello</h1>
+  
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header__wrapper">
+        <!-- Header info -->
+        <div class="header__info">
+          <img class="header__logo" src="./src/assets/icons/logo.svg" alt="logo">
+          <!-- Header titles -->
+          <div class="header__info-wrapper">
+            <h3 class="header__title">
+              Монітор складських залишків
+            </h3>
+            <p class="header__subtitle">
+              Northwind OData · Products, Categories, Suppliers
+            </p>
+          </div>
+        </div>
+
+        <!-- Header actions -->
+        <div class="header__actions">
+          <span class="header__updated-at" id="updated-at">Оновлено о 14:32</span>
+          <button class="button header__button" id="update-button">
+            <img src="./src/assets/icons/reload.svg" alt="update">
+            Оновити
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Loader -->
+    <div class="loader">
+    <div class="loader__status">
+      <img src="src/assets/icons/loader.svg" alt="loading" class="animate-spin">
+      <span>Завантажуємо товари з Northwind…</span>
+    </div>
+
+    <div class="loader__skeletons">
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_xl"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_xl"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_sm"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_xl"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_xl"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_sm"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_xl"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_xl"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton skeleton_sm"></div>
+      <div class="skeleton"></div>
+    </div>
+  </div>
+
+  <!-- Error -->
+  <div class="error-card">
+    <div class="error-card__icon">
+      <img src="./src/assets/icons/warning.svg" alt="error">
+    </div>
+
+    <span class="error-card__title">Не вдалося завантажити дані</span>
+    <p class="error-card__description">
+      Сервіс Northwind не відповів. Перевірте підключення до інтернету й спробуйте ще раз.
+    </p>
+
+    <button class="button button_secondary error-card__button">
+      Спробувати знову
+    </button>
+  </div>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Remains -->
+    <section class="section remains">
+      <div class="container">
+        <!-- Heading -->
+        <h1 class="remains__header">Залишки товарів</h1>
+        <p class="remains__description">Товари, що не зняті з продажу і мають залишок ≤ рівня дозамовлення, виділено.</p>
+
+        <!-- Items -->
+        <div class="remains__wrapper">
+          <!-- Total count -->
+          <div class="remains__item">
+            <span class="remains__title">
+              Товарів у таблиці
+            </span>
+            <span class="remains__value" id="remains-total">
+              14
+            </span>
+          </div>
+
+          <!-- Remains reorder -->
+          <div class="remains__item remains__item_reorder">
+            <span class="remains__title">
+              Потребують дозамовлення
+            </span>
+            <span class="remains__value" id="remains-reorder">
+              8
+            </span>
+          </div>
+
+          <!-- Remains cost -->
+          <div class="remains__item">
+            <span class="remains__title">
+              Вартість залишків
+            </span>
+            <span class="remains__value" id="remains-cost">
+              10 807,50
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searching and filters -->
+    <section class="section filters">
+      <div class="container">
+        <div class="filters__wrapper">
+          <!-- Seacrhbar -->
+          <div class="filters__item">
+            <span class="filters__title">Пошук за назвою</span>
+            <div class="filters__searchbar">
+              <img src="./src/assets/icons/search.svg" alt="search">
+              <input placeholder="Напр. chai або queso" class="input" type="text" name="seacrh" id="seacrh">
+            </div>
+          </div>
+
+          <!-- Categories -->
+          <div class="filters__item">
+            <span class="filters__title">Категорія</span>
+            <div class="filters__categories">
+              <select id="categories" class="select">
+                <option value="all">
+                  Усі категорії
+                </option>
+                <option value="in-stock">
+                  У наявності
+                </option>
+              </select>
+            </div>
+          </div>
+          
+           <!-- Reset filters -->
+          <button class="button button_outline filters__button" id="reset-filters">
+            Скинути
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data table -->
+    <section class="section data-table">
+      <div class="container">
+        <table class="table" id="data-table">
+          <thead class="table__head">
+            <tr>
+              <th class="table__th">Назва</th>
+              <th class="table__th">Категорія</th>
+              <th class="table__th">Постачальник</th>
+              <th class="table__th table__th_numeric table__th_sortable">Ціна</th>
+              <th class="table__th table__th_numeric table__th_sortable">Залишок</th>
+              <th class="table__th">Статус</th>
+            </tr>
+          </thead>
+          <tbody class="table__body" id="table-body">
+            <!-- Hardcoded rows for design, will be rendered from JS -->
+            <!-- In stock -->
+            <tr class="table__row">
+              <td class="table__td table__name">Chai</td>
+              <td class="table__td">Beverages</td>
+              <td class="table__td">
+                Exotic Liquids
+                <span class="table__subtext">UK</span>
+              </td>
+              <td class="table__td table__td_numeric">$18,00</td>
+              <td class="table__td table__td_numeric">
+                <span class="table__stock">39</span>
+                <span class="table__subtext">мін. 10</span>
+              </td>
+              <td class="table__td">
+                <span class="status-chip status-chip_ok">У наявності</span>
+              </td>
+            </tr>
+
+            <!-- Needs reorder -->
+            <tr class="table__row table__row_reorder">
+              <td class="table__td table__name">Chang</td>
+              <td class="table__td">Beverages</td>
+              <td class="table__td">
+                Exotic Liquids
+                <span class="table__subtext">UK</span>
+              </td>
+              <td class="table__td table__td_numeric">$19,00</td>
+              <td class="table__td table__td_numeric">
+                <span class="table__stock">17</span>
+                <span class="table__subtext">мін. 25</span>
+              </td>
+              <td class="table__td">
+                <span class="status-chip status-chip_reorder">Потребує дозамовлення</span>
+              </td>
+            </tr>
+
+            <!-- Discontinued -->
+            <tr class="table__row table__row_off">
+              <td class="table__td table__name">Chef Anton's Gumbo Mix</td>
+              <td class="table__td">Condiments</td>
+              <td class="table__td">
+                New Orleans Cajun Delights
+                <span class="table__subtext">USA</span>
+              </td>
+              <td class="table__td table__td_numeric">$21,35</td>
+              <td class="table__td table__td_numeric">
+                <span class="table__stock">0</span>
+                <span class="table__subtext">мін. 0</span>
+              </td>
+              <td class="table__td">
+                <span class="status-chip status-chip_off">Знято з продажу</span>
+              </td>
+            </tr>
+
+            <!-- Needs reorder, long supplier name -->
+            <tr class="table__row table__row_reorder">
+              <td class="table__td table__name">Queso Cabrales</td>
+              <td class="table__td">Dairy Products</td>
+              <td class="table__td">
+                Cooperativa de Quesos 'Las Cabras'
+                <span class="table__subtext">Spain</span>
+              </td>
+              <td class="table__td table__td_numeric">$21,00</td>
+              <td class="table__td table__td_numeric">
+                <span class="table__stock">22</span>
+                <span class="table__subtext">мін. 30</span>
+              </td>
+              <td class="table__td">
+                <span class="status-chip status-chip_reorder">Потребує дозамовлення</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
   <script src="./src/index.js" type="module"></script>
 </body>
 </html>

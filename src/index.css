@@ -1,5 +1,20 @@
 @import './css/reset.css';
 
+@import './css/components/button.css';
+@import './css/components/remains-item.css';
+@import './css/components/input.css';
+@import './css/components/select.css';
+@import './css/components/table.css';
+@import './css/components/status-chip.css';
+@import './css/components/loader.css';
+@import './css/components/skeleton.css';
+@import './css/components/error-card.css';
+
+@import './css/sections/header.css';
+@import './css/sections/remains.css';
+@import './css/sections/filters.css';
+
+
 :root {
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
@@ -32,9 +47,41 @@
 
   --radius-card: 12px;
   --radius-control: 8px;
-  --control-h: 44px;
+  --control-h: 40px;
 }
 
 * {
   font-family: var(--font-mono);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+.container {
+  width: 1200px;
+  margin-inline: auto;
+}
+
+.main {
+  padding-block: 32px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  row-gap: 24px;
+}
+
+.animate-spin {
+  animation: spin linear infinite forwards 1.5s;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
