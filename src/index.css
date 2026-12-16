@@ -6,6 +6,8 @@
 @import './css/components/select.css';
 @import './css/components/table.css';
 @import './css/components/status-chip.css';
+@import './css/components/loader.css';
+@import './css/components/skeleton.css';
 
 @import './css/sections/header.css';
 @import './css/sections/remains.css';
@@ -69,3 +71,16 @@ body {
   row-gap: 24px;
 }
 
+.animate-spin {
+  animation: spin linear infinite forwards 1.5s;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
