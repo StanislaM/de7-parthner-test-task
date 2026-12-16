@@ -1,0 +1,30 @@
+.remains__item {
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+  flex-grow: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  .remains__title {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .remains__value {
+    font-size: 28px;
+    font-weight: 700;
+  }
+}
+
+.remains__item_required {
+  background-color: var(--reorder-bg);
+  color: var(--reorder-fg);
+  border-color: var(--reorder-border);
+
+  .remains__title {
+    color: var(--reorder-fg);
+  }
+}

@@ -1,6 +1,7 @@
 @import './css/reset.css';
 
-@import './css/button.css';
+@import './css/components/button.css';
+@import './css/components/remains-item.css';
 
 @import './css/sections/header.css';
 @import './css/sections/remains.css';
@@ -39,7 +40,7 @@
 
   --radius-card: 12px;
   --radius-control: 8px;
-  --control-h: 44px;
+  --control-h: 40px;
 }
 
 * {
