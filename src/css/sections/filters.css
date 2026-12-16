@@ -36,4 +36,11 @@
       padding-left: 38px;
     }
   }
+
+  .filters__categories {
+
+    select {
+      width: 100%;
+    }
+  }
 }
