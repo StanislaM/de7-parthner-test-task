@@ -8,6 +8,7 @@
 @import './css/components/status-chip.css';
 @import './css/components/loader.css';
 @import './css/components/skeleton.css';
+@import './css/components/error-card.css';
 
 @import './css/sections/header.css';
 @import './css/sections/remains.css';
