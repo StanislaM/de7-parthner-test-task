@@ -33,3 +33,8 @@
 .button_outline:active {
   transform: scale(0.95);
 }
+
+.button_secondary {
+  background-color: var(--ink);
+  color: #fff;
+}

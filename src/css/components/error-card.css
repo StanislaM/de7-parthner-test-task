@@ -18,18 +18,18 @@
   }
 
   .error-card__title {
-    margin-top: 8px;
+    margin-top: 12px;
     font-weight: 700;
   }
 
   .error-card__description {
-    margin-top: 6px;
+    margin-top: 8px;
     text-align: center;
     font-size: 14px;
     color: var(--muted);
   }
 
   .error-card__button {
-    margin-top: 8px;
+    margin-top: 12px;
   }
 }
