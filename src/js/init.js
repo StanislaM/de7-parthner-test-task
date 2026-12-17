@@ -44,8 +44,7 @@ export default async function init() {
   // Get update at span
   const updateAt = document.querySelector("#updated-at");
   // Get current time
-  const currentTime = new Date(Date.now()).toTimeString().split(":");
-  updateAt.textContent = `Оновлено о ${currentTime[0]}:${currentTime[1]}`;
+  updateAt.textContent = `Оновлено о  ${new Date().toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })}`;
 
   // Fecth categories
   try {
