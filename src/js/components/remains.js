@@ -1,4 +1,10 @@
 export default class Remains {
+  constructor(count, reorderCount, cost) {
+    this.count = count;
+    this.reorderCount = reorderCount;
+    this.cost = cost;
+  }
+
   render = () => {
     const el = document.createElement("section");
     el.className = "section remains";
@@ -16,20 +22,20 @@ export default class Remains {
           <!-- Total count -->
           <div class="remains__item">
             <span class="remains__title"> Товарів у таблиці </span>
-            <span class="remains__value" id="remains-total"> 14 </span>
+            <span class="remains__value" id="remains-total"> ${this.count} </span>
           </div>
 
           <!-- Remains reorder -->
           <div class="remains__item remains__item_reorder">
             <span class="remains__title"> Потребують дозамовлення </span>
-            <span class="remains__value" id="remains-reorder"> 8 </span>
+            <span class="remains__value" id="remains-reorder"> ${this.reorderCount} </span>
           </div>
 
           <!-- Remains cost -->
           <div class="remains__item">
             <span class="remains__title"> Вартість залишків </span>
             <span class="remains__value" id="remains-cost">
-              10 807,50
+              ${this.cost.toFixed(2)}$
             </span>
           </div>
         </div>
