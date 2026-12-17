@@ -5,9 +5,29 @@ export default class Remains {
     this.cost = cost;
   }
 
+  updateRemains = (count, reorderCount, cost) => {
+    this.count = count;
+    this.reorderCount = reorderCount;
+    this.cost = cost;
+  };
+
+  calcStats = (products) => {
+    const stats = products.reduce(
+      (acc, product) => {
+        return {
+          reorderCount: acc.reorderCount + (product.needsReorder() ? 1 : 0),
+          cost: acc.cost + product.stockValue,
+        };
+      },
+      { reorderCount: 0, cost: 0 },
+    );
+    this.updateRemains(products.length, stats.reorderCount, stats.cost);
+  };
+
   render = () => {
     const el = document.createElement("section");
     el.className = "section remains";
+    el.id = "remains";
     el.innerHTML = `
       <div class="container">
         <!-- Heading -->

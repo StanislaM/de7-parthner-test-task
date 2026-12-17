@@ -1,7 +1,8 @@
 export default class Filters {
-  constructor(categories, dataTable, root) {
+  constructor(categories, dataTable, remains, root) {
     this.categories = categories;
     this.dataTable = dataTable;
+    this.remains = remains;
     this.root = root;
   }
 
@@ -18,7 +19,10 @@ export default class Filters {
       seacrhBar.value = "";
       this.dataTable.setFilters(null);
       this.dataTable.resetSorting();
+      // Update stats
+      this.remains.calcStats(this.dataTable.products);
       // Rerender
+      this.root.querySelector("#remains").replaceWith(this.remains.render());
       this.root.removeChild(
         document.querySelector("#data-table").parentElement.parentElement,
       );
@@ -33,7 +37,10 @@ export default class Filters {
           ? { ...this.dataTable.filters, CategoryName: null }
           : { ...this.dataTable.filters, CategoryName: e.currentTarget.value },
       );
+      // Update stats
+      this.remains.calcStats(this.dataTable.filterProducts());
       // Rerender
+      this.root.querySelector("#remains").replaceWith(this.remains.render());
       this.root.removeChild(
         document.querySelector("#data-table").parentElement.parentElement,
       );
@@ -48,7 +55,10 @@ export default class Filters {
           ? { ...this.dataTable.filters, ProductName: null }
           : { ...this.dataTable.filters, ProductName: e.currentTarget.value },
       );
+      // Update stats
+      this.remains.calcStats(this.dataTable.filterProducts());
       // Rerender
+      this.root.querySelector("#remains").replaceWith(this.remains.render());
       this.root.removeChild(
         document.querySelector("#data-table").parentElement.parentElement,
       );

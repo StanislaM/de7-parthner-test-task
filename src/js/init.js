@@ -38,27 +38,18 @@ export default async function init() {
 
   root.innerHTML = "";
 
-  // Statistics calc
-  const stats = products.reduce(
-    (acc, product) => {
-      return {
-        reorderCount: acc.reorderCount + (product.needsReorder() ? 1 : 0),
-        cost: acc.cost + product.stockValue,
-      };
-    },
-    { reorderCount: 0, cost: 0 },
-  );
   // Create remains statistics
-  root.appendChild(
-    new Remains(products.length, stats.reorderCount, stats.cost).render(),
-  );
+  const remains = new Remains();
+  // Statistics calc
+  remains.calcStats(products);
+  root.appendChild(remains.render());
 
   // Create table
   const dataTable = new DataTable(products);
 
   if (!categoriesErr) {
     // Create filters
-    const filters = new Filters(categories, dataTable, root);
+    const filters = new Filters(categories, dataTable, remains, root);
     root.appendChild(filters.render());
     filters.hydrateFilters();
   }

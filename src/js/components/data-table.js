@@ -6,6 +6,41 @@ export default class DataTable {
     this.sorting = { field: null, direction: null };
   }
 
+  filterProducts = () => {
+    return this.products.filter((product) => {
+      // Filtering
+      for (let filter in this.filters) {
+        // Skip if filter set to null
+        if (this.filters[filter] === null) {
+          continue;
+        }
+
+        // If filtering by product name
+        if (filter === "ProductName") {
+          if (
+            !product.productName
+              .toLowerCase()
+              .includes(this.filters.ProductName.toLowerCase())
+          ) {
+            return false;
+          }
+        }
+        // If no product name
+        if (
+          // Skip product name field
+          filter !== "ProductName" &&
+          // Transform field to match class field with response field
+          product[filter.at(0).toLowerCase() + filter.slice(1)] !==
+            this.filters[filter]
+        ) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  };
+
   setFilters = (filters) => {
     this.filters = filters;
   };
@@ -87,39 +122,7 @@ export default class DataTable {
             </tr>
           </thead>
           <tbody class="table__body" id="table-body">
-            ${this.products
-              .filter((product) => {
-                // Filtering
-                for (let filter in this.filters) {
-                  // Skip if filter set to null
-                  if (this.filters[filter] === null) {
-                    continue;
-                  }
-
-                  // If filtering by product name
-                  if (filter === "ProductName") {
-                    if (
-                      !product.productName
-                        .toLowerCase()
-                        .includes(this.filters.ProductName.toLowerCase())
-                    ) {
-                      return false;
-                    }
-                  }
-                  // If no product name
-                  if (
-                    // Skip product name field
-                    filter !== "ProductName" &&
-                    // Transform field to match class field with response field
-                    product[filter.at(0).toLowerCase() + filter.slice(1)] !==
-                      this.filters[filter]
-                  ) {
-                    return false;
-                  }
-                }
-
-                return true;
-              })
+            ${this.filterProducts()
               .toSorted(this.compareProducts)
               .map(
                 (product) => `
