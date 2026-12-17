@@ -17,6 +17,15 @@
     font-size: 28px;
     font-weight: 700;
   }
+
+  /* sm: tighter card */
+  @media (max-width: 767px) {
+    padding: 16px;
+
+    .remains__value {
+      font-size: 22px;
+    }
+  }
 }
 
 .remains__item_reorder {

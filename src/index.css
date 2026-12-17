@@ -14,6 +14,14 @@
 @import './css/sections/remains.css';
 @import './css/sections/filters.css';
 
+/*
+  Breakpoints (desktop-first, use with max-width).
+  CSS variables don't work inside @media, so use these exact values:
+    lg: 1279px  — below desktop width
+    md: 1023px  — tablet
+    sm: 767px   — large phone
+    xs: 479px   — phone (375px target)
+*/
 
 :root {
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
@@ -60,16 +68,40 @@ body {
 }
 
 .container {
-  width: 1200px;
+  width: 100%;
+  max-width: 1248px; /* 1200px content + 2 × 24px padding */
   margin-inline: auto;
+  padding-inline: 24px;
 }
 
-.main {
+/* sm */
+@media (max-width: 767px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
+/* xs */
+@media (max-width: 479px) {
+  .container {
+    padding-inline: 12px;
+  }
+}
+
+#root {
   padding-block: 32px;
   display: flex;
   flex-direction: column;
   width: 100%;
   row-gap: 24px;
+}
+
+/* sm */
+@media (max-width: 767px) {
+  #root {
+    padding-block: 20px;
+    row-gap: 16px;
+  }
 }
 
 .animate-spin {

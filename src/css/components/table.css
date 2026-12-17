@@ -1,13 +1,19 @@
-.table {
-  width: 100%;
+/* Card look lives on the wrapper, so the border stays visible while the table scrolls */
+.table__scroll {
+  overflow-x: auto;
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
+}
 
-  /* reset.css collapses borders; rounded corners need separate borders */
+.table {
+  width: 100%;
+  /* Below this width the wrapper scrolls instead of squeezing columns */
+  min-width: 760px;
+
+  /* reset.css collapses borders; separate borders keep row lines clean */
   border-collapse: separate;
   border-spacing: 0;
-  overflow: hidden;
 }
 
 .table__th {
@@ -21,6 +27,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-align: left;
+  white-space: nowrap;
   color: var(--ink-2);
 }
 
@@ -28,9 +35,24 @@
   text-align: right;
 }
 
-.table__th_sortable::after {
+/* Button inside sortable th: arrow is part of the clickable area */
+.table__sort {
+  padding: 0;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.table__sort::after {
   content: '↕';
   margin-left: 4px;
+}
+
+.table__sort[data-direction='asc']::after {
+  content: '↑';
+}
+
+.table__sort[data-direction='desc']::after {
+  content: '↓';
 }
 
 .table__td {

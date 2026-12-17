@@ -1,6 +1,8 @@
 .loader {
   margin-inline: auto;
   margin-top: 32px;
+  /* Not inside .container, so keep a 12px gutter on small screens */
+  width: calc(100% - 24px);
   max-width: 425px;
   border-radius: var(--radius-card);
   background-color: var(--surface);
