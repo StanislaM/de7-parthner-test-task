@@ -45,7 +45,7 @@ README.md         how to run, what's missing, time spent
 - I review every line you write, so keep changes small, focused and easy to read. I must be able to explain and modify all code in an interview.
 - Prefer explaining and pointing me in the right direction over handing me finished solutions.
 - Don't add dependencies, tooling or files beyond the layout above without asking.
-- Don't write `AI_NOTES.md` for me.
+- You may add notes to `AI_NOTES.md` when I ask (e.g. after I review a task), following its existing table format.
 
 ## Code style
 

@@ -2,10 +2,36 @@ export default class DataTable {
   constructor(products) {
     this.products = products;
     this.filters = null;
+    // direction: "asc" | "desc" | null
+    this.sorting = { field: null, direction: null };
   }
 
   setFilters = (filters) => {
     this.filters = filters;
+  };
+
+  // Cycle: new field -> asc, asc -> desc, desc -> no sorting
+  setSorting = (field) => {
+    if (this.sorting.field !== field) {
+      this.sorting = { field, direction: "asc" };
+    } else if (this.sorting.direction === "asc") {
+      this.sorting = { field, direction: "desc" };
+    } else {
+      this.sorting = { field: null, direction: null };
+    }
+  };
+
+  // Table is re-created on every render, so listeners are attached to the new element
+  hydrateSorting = (el) => {
+    const sortButtons = el.querySelectorAll("[data-sort-field]");
+
+    sortButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        this.setSorting(button.dataset.sortField);
+        // TODO: re-render with sorted products
+        console.log(this.sorting);
+      });
+    });
   };
 
   render = () => {
@@ -20,10 +46,14 @@ export default class DataTable {
               <th class="table__th">Категорія</th>
               <th class="table__th">Постачальник</th>
               <th class="table__th table__th_numeric table__th_sortable">
-                Ціна
+                <button type="button" class="table__sort" data-sort-field="unitPrice">
+                  Ціна
+                </button>
               </th>
               <th class="table__th table__th_numeric table__th_sortable">
-                Залишок
+                <button type="button" class="table__sort" data-sort-field="unitsInStock">
+                  Залишок
+                </button>
               </th>
               <th class="table__th">Статус</th>
             </tr>
@@ -107,6 +137,8 @@ export default class DataTable {
         </table>
       </div>
     `;
+
+    this.hydrateSorting(el);
 
     return el;
   };
