@@ -66,8 +66,6 @@ export async function fetchCategories() {
 
     rows.push(...data.value);
 
-    console.log(data);
-
     hasMore = data["@odata.nextLink"];
     url = `${API_ENDPOINT}/${data["@odata.nextLink"]}`;
   }
