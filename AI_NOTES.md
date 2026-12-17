@@ -31,3 +31,30 @@
 ## Mistakes
 
 - I caught no mistakes from Claude.
+
+## Summary: who did what
+
+### Claude
+
+- Design mockups (`docs/design/*`), `CLAUDE.md`, design variables in `index.css` and `reset.css`.
+- Initial static table markup and styles (`table.css`, `status-chip.css`) with hardcoded rows.
+- Explanation of how to request data from the Northwind OData service, with example code.
+- Table sorting: sort buttons, sorting state, comparator and re-render in `data-table.js` (planned first, approved by me).
+- Validation of API data (`isValidProduct()` in `api.js`).
+- Mobile adaptation (breakpoints and media queries), split into small parts, each approved by me.
+- Code reviews: pointing out bugs and possible improvements in my code.
+
+### Me
+
+- Basic markup
+- App architecture: component classes with `render()` / hydration methods and the `init()` flow.
+- `Product` class with `needsReorder()` and `stockValue`.
+- API layer: requests with `async/await`, paging via `@odata.nextLink`, error handling.
+- Rendering the table from data, row highlighting and status chips.
+- Filters: category select, case-insensitive search, reset button.
+- Summary (remains) cards and stats recalculated from visible rows.
+- Loading state, error card with retry, categories error message, empty state, "Оновити" button with last update time.
+- Styles for header, filters, summary, buttons, inputs, loader, skeletons and error card.
+- Fixing all bugs found in code reviews.
+- SQL queries in `sql/queries.sql` (reviewed by Claude).
+- `README.md`, `AI_NOTES.md` structure and deployment.
