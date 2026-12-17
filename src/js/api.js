@@ -2,6 +2,17 @@ import Product from "./models/product.js";
 
 const API_ENDPOINT = "https://services.odata.org/V4/Northwind/Northwind.svc";
 
+// Fields the table, filters and summary rely on must have the right type
+function isValidProduct(product) {
+  return (
+    typeof product.ProductName === "string" &&
+    typeof product.UnitPrice === "number" &&
+    typeof product.UnitsInStock === "number" &&
+    typeof product.ReorderLevel === "number" &&
+    typeof product.Discontinued === "boolean"
+  );
+}
+
 export async function fetchProducts() {
   let url = `${API_ENDPOINT}/Products?$select=ProductID,ProductName,QuantityPerUnit,UnitPrice,UnitsInStock,Discontinued,ReorderLevel&$expand=Category($select=CategoryName),Supplier($select=CompanyName,Country)`;
   const rows = [];
@@ -22,18 +33,25 @@ export async function fetchProducts() {
     const data = await res.json();
 
     for (const product of data.value) {
+      // Skip broken rows instead of showing wrong numbers
+      if (!isValidProduct(product)) {
+        console.warn("Skipped invalid product:", product);
+        continue;
+      }
+
       rows.push(
         new Product(
           product.ProductID,
-          product.ProductName ?? "-",
+          product.ProductName,
           product.QuantityPerUnit,
-          product.UnitPrice ?? 0,
+          product.UnitPrice,
           product.UnitsInStock,
           product.ReorderLevel,
           product.Discontinued,
-          product.Category?.CategoryName ?? null,
-          product.Supplier?.CompanyName ?? null,
-          product.Supplier?.Country ?? null,
+          // Text-only fields: a placeholder is safe here
+          product.Category?.CategoryName ?? "—",
+          product.Supplier?.CompanyName ?? "—",
+          product.Supplier?.Country ?? "—",
         ),
       );
     }
