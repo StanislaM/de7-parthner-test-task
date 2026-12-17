@@ -1,7 +1,12 @@
 export default class DataTable {
   constructor(products) {
     this.products = products;
+    this.filters = null;
   }
+
+  setFilters = (filters) => {
+    this.filters = filters;
+  };
 
   render = () => {
     const el = document.createElement("section");
@@ -24,8 +29,18 @@ export default class DataTable {
             </tr>
           </thead>
           <tbody class="table__body" id="table-body">
-            ${this.products.map(
-              (product) => `
+            ${this.products
+              .filter((product) => {
+                for (let filter in this.filters) {
+                  if (product[filter] !== this.filters[filter]) {
+                    return false;
+                  }
+                }
+
+                return true;
+              })
+              .map(
+                (product) => `
               <tr class="table__row ${
                 product.Discontinued
                   ? "table__row_off"
@@ -63,7 +78,7 @@ export default class DataTable {
                 </td>
               </tr>
             `,
-            )}
+              )}
             
           </tbody>
         </table>

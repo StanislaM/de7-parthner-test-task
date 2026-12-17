@@ -1,7 +1,6 @@
 const API_ENDPOINT = "https://services.odata.org/V4/Northwind/Northwind.svc";
 
 export async function fetchProducts() {
-  // throw new Error("Something went wrong");
   let url = `${API_ENDPOINT}/Products?$select=ProductID,ProductName,QuantityPerUnit,UnitPrice,UnitsInStock,Discontinued,ReorderLevel&$expand=Category($select=CategoryName),Supplier($select=CompanyName,Country)`;
   const rows = [];
 
@@ -35,11 +34,38 @@ export async function fetchProducts() {
       });
     }
 
+    hasMore = data["@odata.nextLink"];
+    url = `${API_ENDPOINT}/${data["@odata.nextLink"]}`;
+  }
+
+  return rows;
+}
+
+export async function fetchCategories() {
+  let url = `${API_ENDPOINT}/Categories?$select=CategoryName`;
+  const rows = [];
+
+  let hasMore = true;
+
+  while (hasMore) {
+    const res = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (!res.ok) {
+      throw new Error(`Error status: ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    rows.push(...data.value);
+
     console.log(data);
 
     hasMore = data["@odata.nextLink"];
     url = `${API_ENDPOINT}/${data["@odata.nextLink"]}`;
-    console.log(url);
   }
 
   return rows;

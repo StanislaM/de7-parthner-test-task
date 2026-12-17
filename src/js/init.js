@@ -1,8 +1,9 @@
-import { fetchProducts } from "./api.js";
+import { fetchCategories, fetchProducts } from "./api.js";
 import Loader from "./components/loader.js";
 import ErrorCard from "./components/error-card.js";
 import DataTable from "./components/data-table.js";
 import Remains from "./components/remains.js";
+import Filters from "./components/filters.js";
 
 export default async function init() {
   // Get root element where all content will be rendered
@@ -14,10 +15,13 @@ export default async function init() {
   root.appendChild(new Loader().render());
 
   // Fetching data
-  let err = null;
-  let res = null;
+  let categoriesErr = null;
+  let products = null;
+  let categories = null;
+
+  // Fetch products
   try {
-    res = await fetchProducts();
+    products = await fetchProducts();
   } catch (err) {
     // Error displaying
     root.innerHTML = "";
@@ -25,10 +29,17 @@ export default async function init() {
     return console.log(err);
   }
 
+  // Fecth categories
+  try {
+    categories = await fetchCategories();
+  } catch (err) {
+    categoriesErr = err;
+  }
+
   root.innerHTML = "";
 
   // Statistics calc
-  const stats = res.reduce(
+  const stats = products.reduce(
     (acc, product) => {
       return {
         reorderCount:
@@ -43,11 +54,19 @@ export default async function init() {
   );
   // Create remains statistics
   root.appendChild(
-    new Remains(res.length, stats.reorderCount, stats.cost).render(),
+    new Remains(products.length, stats.reorderCount, stats.cost).render(),
   );
 
   // Create table
-  root.appendChild(new DataTable(res).render());
+  const dataTable = new DataTable(products);
 
-  console.log(res);
+  if (!categoriesErr) {
+    // Create filters
+    const filters = new Filters(categories, dataTable, root);
+    root.appendChild(filters.render());
+    filters.hydrateFilters();
+  }
+
+  // Create table
+  root.appendChild(dataTable.render());
 }

@@ -1,4 +1,38 @@
 export default class Filters {
+  constructor(categories, dataTable, root) {
+    this.categories = categories;
+    this.dataTable = dataTable;
+    this.root = root;
+  }
+
+  hydrateFilters = () => {
+    const resetButton = document.querySelector("#reset-filters");
+    const filtersSelect = document.querySelector("#categories");
+
+    resetButton.addEventListener("click", () => {
+      filtersSelect.value = "all";
+      this.dataTable.setFilters(null);
+      // Rerender
+      this.root.removeChild(
+        document.querySelector("#data-table").parentElement.parentElement,
+      );
+      this.root.appendChild(this.dataTable.render());
+    });
+
+    filtersSelect.addEventListener("change", (e) => {
+      this.dataTable.setFilters(
+        e.currentTarget.value === "all"
+          ? null
+          : { CategoryName: e.currentTarget.value },
+      );
+      // Rerender
+      this.root.removeChild(
+        document.querySelector("#data-table").parentElement.parentElement,
+      );
+      this.root.appendChild(this.dataTable.render());
+    });
+  };
+
   render = () => {
     const el = document.createElement("section");
     el.className = "section filters";
@@ -26,7 +60,12 @@ export default class Filters {
             <div class="filters__categories">
               <select id="categories" class="select">
                 <option value="all">Усі категорії</option>
-                <option value="in-stock">У наявності</option>
+                ${this.categories.map(
+                  (category) => `
+                  <option value="${category.CategoryName}">${category.CategoryName}</option>
+                `,
+                )}
+
               </select>
             </div>
           </div>
