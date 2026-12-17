@@ -8,6 +8,11 @@ import Filters from "./components/filters.js";
 export default async function init() {
   // Get root element where all content will be rendered
   const root = document.querySelector("#root");
+  // Get update button
+  const updateButton = document.querySelector("#update-button");
+  // Set disabled before loading
+  updateButton.disabled = true;
+
   // Clear root
   root.innerHTML = "";
 
@@ -26,6 +31,7 @@ export default async function init() {
     // Error displaying
     root.innerHTML = "";
     root.appendChild(new ErrorCard(err).render());
+    // Add event listener for reloading
     const reloadButton = document.querySelector("#reload-button");
     if (reloadButton) {
       reloadButton.addEventListener("click", async () => {
@@ -34,6 +40,12 @@ export default async function init() {
     }
     return console.log(err);
   }
+
+  // Get update at span
+  const updateAt = document.querySelector("#updated-at");
+  // Get current time
+  const currentTime = new Date(Date.now()).toTimeString().split(":");
+  updateAt.textContent = `Оновлено о ${currentTime[0]}:${currentTime[1]}`;
 
   // Fecth categories
   try {
@@ -62,4 +74,9 @@ export default async function init() {
 
   // Create table
   root.appendChild(dataTable.render());
+
+  updateButton.addEventListener("click", async () => {
+    await init();
+  });
+  updateButton.disabled = false;
 }

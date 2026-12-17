@@ -38,3 +38,8 @@
   background-color: var(--ink);
   color: #fff;
 }
+
+.button:disabled {
+  filter: brightness(0.8);
+  pointer-events: none;
+}
