@@ -48,7 +48,7 @@ export default class Filters {
     });
 
     // Hydrate search
-    seacrhBar.addEventListener("change", (e) => {
+    seacrhBar.addEventListener("input", (e) => {
       // Apply filters
       this.dataTable.setFilters(
         e.target.value === ""
