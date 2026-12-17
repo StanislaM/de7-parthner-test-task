@@ -1,9 +1,10 @@
 export default class Filters {
-  constructor(categories, dataTable, remains, root) {
+  constructor(categories, dataTable, remains, root, error) {
     this.categories = categories;
     this.dataTable = dataTable;
     this.remains = remains;
     this.root = root;
+    this.error = error;
   }
 
   hydrateFilters = () => {
@@ -87,23 +88,31 @@ export default class Filters {
             </div>
           </div>
 
-          <!-- Categories -->
-          <div class="filters__item">
-            <span class="filters__title">Категорія</span>
-            <div class="filters__categories">
-              <select id="categories" class="select">
-                <option value="all">Усі категорії</option>
-                ${this.categories
-                  .map(
-                    (category) => `
-                  <option value="${category.CategoryName}">${category.CategoryName}</option>
-                `,
-                  )
-                  .join("")}
+          ${
+            !this.error
+              ? `
+              <!-- Categories -->
+              <div class="filters__item">
+                <span class="filters__title">Категорія</span>
+                <div class="filters__categories">
+                  <select id="categories" class="select">
+                    <option value="all">Усі категорії</option>
+                    ${this.categories
+                      .map(
+                        (category) => `
+                      <option value="${category.CategoryName}">${category.CategoryName}</option>
+                    `,
+                      )
+                      .join("")}
 
-              </select>
-            </div>
-          </div>
+                  </select>
+                </div>
+              </div>
+            `
+              : `
+              <div class="filters__error">Failed to load categories</div>
+            `
+          }
 
           <!-- Reset filters -->
           <button

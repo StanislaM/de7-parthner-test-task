@@ -65,12 +65,16 @@ export default async function init() {
   // Create table
   const dataTable = new DataTable(products);
 
-  if (!categoriesErr) {
-    // Create filters
-    const filters = new Filters(categories, dataTable, remains, root);
-    root.appendChild(filters.render());
-    filters.hydrateFilters();
-  }
+  // Create filters
+  const filters = new Filters(
+    categories,
+    dataTable,
+    remains,
+    root,
+    categoriesErr,
+  );
+  root.appendChild(filters.render());
+  filters.hydrateFilters();
 
   // Create table
   root.appendChild(dataTable.render());
