@@ -8,10 +8,6 @@ import Filters from "./components/filters.js";
 export default async function init() {
   // Get root element where all content will be rendered
   const root = document.querySelector("#root");
-  // Get update button
-  const updateButton = document.querySelector("#update-button");
-  // Set disabled before loading
-  updateButton.disabled = true;
 
   // Clear root
   root.innerHTML = "";
@@ -77,9 +73,4 @@ export default async function init() {
 
   // Create table
   root.appendChild(dataTable.render());
-
-  updateButton.addEventListener("click", async () => {
-    await init();
-  });
-  updateButton.disabled = false;
 }
