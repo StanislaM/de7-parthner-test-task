@@ -96,6 +96,14 @@ body {
   row-gap: 24px;
 }
 
+/* sm */
+@media (max-width: 767px) {
+  #root {
+    padding-block: 20px;
+    row-gap: 16px;
+  }
+}
+
 .animate-spin {
   animation: spin linear infinite forwards 1.5s;
 }

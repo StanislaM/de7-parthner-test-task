@@ -14,7 +14,7 @@ function isValidProduct(product) {
 }
 
 export async function fetchProducts() {
-  let url = `${API_ENDPOINT}/Products?$select=ProductID,ProductName,QuantityPerUnit,UnitPrice,UnitsInStock,Discontinued,ReorderLevel&$expand=Category($select=CategoryName),Supplier($select=CompanyName,Country)`;
+  let url = `${API_ENDPOINT}/Products?$select=ProsductID,ProductName,QuantityPerUnit,UnitPrice,UnitsInStock,Discontinued,ReorderLevel&$expand=Category($select=CategoryName),Supplier($select=CompanyName,Country)`;
   const rows = [];
 
   let hasMore = true;
@@ -27,7 +27,7 @@ export async function fetchProducts() {
     });
 
     if (!res.ok) {
-      throw new Error(`Error status: ${res.status}`);
+      throw new Error(res.statusText);
     }
 
     const data = await res.json();

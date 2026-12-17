@@ -5,6 +5,8 @@
   align-items: center;
   margin-inline: auto;
   margin-top: 32px;
+  /* Not inside .container, so keep a 12px gutter on small screens */
+  width: calc(100% - 24px);
   max-width: 425px;
   border-radius: var(--radius-card);
   background-color: var(--surface);
@@ -31,5 +33,10 @@
 
   .error-card__button {
     margin-top: 12px;
+  }
+
+  /* xs */
+  @media (max-width: 479px) {
+    padding: 24px;
   }
 }
