@@ -46,7 +46,6 @@ export async function fetchProducts() {
 }
 
 export async function fetchCategories() {
-  throw new Error();
   let url = `${API_ENDPOINT}/Categories?$select=CategoryName`;
   const rows = [];
 

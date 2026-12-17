@@ -88,6 +88,7 @@ export default class DataTable {
   };
 
   render = () => {
+    const filteredProducts = this.filterProducts();
     const el = document.createElement("section");
     el.className = "section";
     el.id = "data-table";
@@ -123,49 +124,57 @@ export default class DataTable {
             </tr>
           </thead>
           <tbody class="table__body" id="table-body">
-            ${this.filterProducts()
-              .toSorted(this.compareProducts)
-              .map(
-                (product) => `
-                  <tr class="table__row ${
-                    product.discontinued
-                      ? "table__row_off"
-                      : product.needsReorder()
-                        ? "table__row_reorder"
-                        : ""
-                  }">
-                    <td class="table__td table__name">${product.productName}</td>
-                    <td class="table__td">${product.categoryName}</td>
-                    <td class="table__td">
-                      ${product.supplierName}
-                      <span class="table__subtext">${product.country}</span>
-                    </td>
-                    <td class="table__td table__td_numeric">$${product.unitPrice.toFixed(2)}</td>
-                    <td class="table__td table__td_numeric">
-                      <span class="table__stock">${product.unitsInStock}</span>
-                      <span class="table__subtext">мін. ${product.reorderLevel}</span>
-                    </td>
-                    <td class="table__td">
-                      <span class="status-chip ${
-                        product.discontinued
-                          ? "status-chip_off"
-                          : product.needsReorder()
-                            ? "status-chip_reorder"
-                            : "status-chip_ok"
-                      }">
-                        ${
+            ${
+              filteredProducts.length === 0
+                ? `
+              <tr class="table__row">
+                <td class="table__td" colspan="6">Нічого не знайдено</td>
+              </tr>
+            `
+                : filteredProducts
+                    .toSorted(this.compareProducts)
+                    .map(
+                      (product) => `
+                        <tr class="table__row ${
                           product.discontinued
-                            ? "Знято з продажу"
+                            ? "table__row_off"
                             : product.needsReorder()
-                              ? "Потребує дозамовлення"
-                              : "У наявності"
-                        }
-                      </span>
-                    </td>
-                  </tr>
-                `,
-              )
-              .join("")}
+                              ? "table__row_reorder"
+                              : ""
+                        }">
+                          <td class="table__td table__name">${product.productName}</td>
+                          <td class="table__td">${product.categoryName}</td>
+                          <td class="table__td">
+                            ${product.supplierName}
+                            <span class="table__subtext">${product.country}</span>
+                          </td>
+                          <td class="table__td table__td_numeric">$${product.unitPrice.toFixed(2)}</td>
+                          <td class="table__td table__td_numeric">
+                            <span class="table__stock">${product.unitsInStock}</span>
+                            <span class="table__subtext">мін. ${product.reorderLevel}</span>
+                          </td>
+                          <td class="table__td">
+                            <span class="status-chip ${
+                              product.discontinued
+                                ? "status-chip_off"
+                                : product.needsReorder()
+                                  ? "status-chip_reorder"
+                                  : "status-chip_ok"
+                            }">
+                              ${
+                                product.discontinued
+                                  ? "Знято з продажу"
+                                  : product.needsReorder()
+                                    ? "Потребує дозамовлення"
+                                    : "У наявності"
+                              }
+                            </span>
+                          </td>
+                        </tr>
+                      `,
+                    )
+                    .join("")
+            }
             
           </tbody>
         </table>
