@@ -1,6 +1,5 @@
-import init from "./js/init.js"
+import init from "./js/init.js";
 
-document.addEventListener('DOMContentLoaded', async () => {
-
-  await init()
-})
+document.addEventListener("DOMContentLoaded", async () => {
+  await init();
+});

@@ -16,7 +16,7 @@ export default class ErrorCard {
         ${this.errorMessage}
       </p>
 
-      <button class="button button_secondary error-card__button">
+      <button class="button button_secondary error-card__button" id="reload-button">
         Спробувати знову
       </button>
     `;

@@ -26,6 +26,12 @@ export default async function init() {
     // Error displaying
     root.innerHTML = "";
     root.appendChild(new ErrorCard(err).render());
+    const reloadButton = document.querySelector("#reload-button");
+    if (reloadButton) {
+      reloadButton.addEventListener("click", async () => {
+        await init();
+      });
+    }
     return console.log(err);
   }
 
