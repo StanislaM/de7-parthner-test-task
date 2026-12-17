@@ -10,7 +10,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   await init();
 
   updateButton.addEventListener("click", async () => {
+    updateButton.disabled = true;
     await init();
+    updateButton.disabled = false;
   });
   updateButton.disabled = false;
 });
