@@ -14,4 +14,29 @@
     display: flex;
     column-gap: 16px;
   }
+
+  /* sm: two count cards in a row, cost card full width below */
+  @media (max-width: 767px) {
+    .remains__wrapper {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .remains__item {
+      /* Two per row: each card gives up half of the 12px gap */
+      flex-basis: calc(50% - 6px);
+    }
+
+    /* Cost card is the last item in remains.js */
+    .remains__item:last-child {
+      flex-basis: 100%;
+    }
+  }
+
+  /* xs */
+  @media (max-width: 479px) {
+    .remains__header {
+      font-size: 22px;
+    }
+  }
 }
