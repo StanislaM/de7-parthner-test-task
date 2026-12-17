@@ -94,7 +94,8 @@ export default class DataTable {
     el.id = "data-table";
     el.innerHTML = `
       <div class="container">
-        <table class="table" >
+        <div class="table__scroll">
+        <table class="table">
           <thead class="table__head">
             <tr>
               <th class="table__th">Назва</th>
@@ -178,6 +179,7 @@ export default class DataTable {
             
           </tbody>
         </table>
+        </div>
       </div>
     `;
 
