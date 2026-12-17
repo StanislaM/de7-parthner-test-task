@@ -25,9 +25,9 @@ export async function fetchProducts() {
       rows.push(
         new Product(
           product.ProductID,
-          product.ProductName,
+          product.ProductName ?? "-",
           product.QuantityPerUnit,
-          product.UnitPrice,
+          product.UnitPrice ?? 0,
           product.UnitsInStock,
           product.ReorderLevel,
           product.Discontinued,
