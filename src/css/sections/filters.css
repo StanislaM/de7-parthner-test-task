@@ -53,4 +53,25 @@
     padding: 4px;
     border-radius: 4px;
   }
+
+  /* sm: search on its own row, category (or error) + reset button below */
+  @media (max-width: 767px) {
+    .filters__wrapper {
+      flex-wrap: wrap;
+      row-gap: 12px;
+    }
+
+    .filters__item:nth-child(1) {
+      flex-basis: 100%;
+    }
+
+    .filters__item:nth-child(2),
+    .filters__error {
+      flex-grow: 1;
+    }
+
+    .filters__categories {
+      width: 100%;
+    }
+  }
 }
