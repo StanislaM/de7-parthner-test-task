@@ -148,7 +148,7 @@ export default class DataTable {
                       <span class="status-chip ${
                         product.discontinued
                           ? "status-chip_off"
-                          : product.unitsInStock <= product.reorderLevel
+                          : product.needsReorder()
                             ? "status-chip_reorder"
                             : "status-chip_ok"
                       }">
