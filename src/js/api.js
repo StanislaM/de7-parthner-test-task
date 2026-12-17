@@ -1,3 +1,5 @@
+import Product from "./models/product.js";
+
 const API_ENDPOINT = "https://services.odata.org/V4/Northwind/Northwind.svc";
 
 export async function fetchProducts() {
@@ -20,18 +22,20 @@ export async function fetchProducts() {
     const data = await res.json();
 
     for (const product of data.value) {
-      rows.push({
-        ProductID: product.ProductID,
-        ProductName: product.ProductName,
-        QuantityPerUnit: product.QuantityPerUnit,
-        UnitPrice: product.UnitPrice,
-        UnitsInStock: product.UnitsInStock,
-        ReorderLevel: product.ReorderLevel,
-        Discontinued: product.Discontinued,
-        CategoryName: product.Category?.CategoryName ?? null,
-        SupplierName: product.Supplier?.CompanyName ?? null,
-        Country: product.Supplier?.Country ?? null,
-      });
+      rows.push(
+        new Product(
+          product.ProductID,
+          product.ProductName,
+          product.QuantityPerUnit,
+          product.UnitPrice,
+          product.UnitsInStock,
+          product.ReorderLevel,
+          product.Discontinued,
+          product.Category?.CategoryName ?? null,
+          product.Supplier?.CompanyName ?? null,
+          product.Supplier?.Country ?? null,
+        ),
+      );
     }
 
     hasMore = data["@odata.nextLink"];

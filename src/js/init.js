@@ -42,12 +42,8 @@ export default async function init() {
   const stats = products.reduce(
     (acc, product) => {
       return {
-        reorderCount:
-          acc.reorderCount +
-          (product.UnitsInStock <= product.ReorderLevel && !product.Discontinued
-            ? 1
-            : 0),
-        cost: acc.cost + product.UnitsInStock * product.UnitPrice,
+        reorderCount: acc.reorderCount + (product.needsReorder() ? 1 : 0),
+        cost: acc.cost + product.stockValue,
       };
     },
     { reorderCount: 0, cost: 0 },

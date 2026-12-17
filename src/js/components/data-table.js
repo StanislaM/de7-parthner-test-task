@@ -31,15 +31,31 @@ export default class DataTable {
           <tbody class="table__body" id="table-body">
             ${this.products
               .filter((product) => {
+                // Filtering
                 for (let filter in this.filters) {
+                  // Skip if filter set to null
                   if (this.filters[filter] === null) {
                     continue;
                   }
+
+                  // If filtering by product name
                   if (filter === "ProductName") {
-                    return product.ProductName.toLowerCase().includes(
-                      this.filters.ProductName.toLowerCase(),
-                    );
-                  } else if (product[filter] !== this.filters[filter]) {
+                    if (
+                      !product.productName
+                        .toLowerCase()
+                        .includes(this.filters.ProductName.toLowerCase())
+                    ) {
+                      return false;
+                    }
+                  }
+                  // If no product name
+                  if (
+                    // Skip product name field
+                    filter !== "ProductName" &&
+                    // Transform field to match class field with response field
+                    product[filter.at(0).toLowerCase() + filter.slice(1)] !==
+                      this.filters[filter]
+                  ) {
                     return false;
                   }
                 }
@@ -49,35 +65,35 @@ export default class DataTable {
               .map(
                 (product) => `
               <tr class="table__row ${
-                product.Discontinued
+                product.discontinued
                   ? "table__row_off"
-                  : product.UnitsInStock <= product.ReorderLevel
+                  : product.needsReorder()
                     ? "table__row_reorder"
                     : ""
               }">
-                <td class="table__td table__name">${product.ProductName}</td>
-                <td class="table__td">${product.CategoryName}</td>
+                <td class="table__td table__name">${product.productName}</td>
+                <td class="table__td">${product.categoryName}</td>
                 <td class="table__td">
-                  ${product.SupplierName}
-                  <span class="table__subtext">${product.Country}</span>
+                  ${product.supplierName}
+                  <span class="table__subtext">${product.country}</span>
                 </td>
-                <td class="table__td table__td_numeric">$${product.UnitPrice.toFixed(2)}</td>
+                <td class="table__td table__td_numeric">$${product.unitPrice.toFixed(2)}</td>
                 <td class="table__td table__td_numeric">
-                  <span class="table__stock">${product.UnitsInStock}</span>
-                  <span class="table__subtext">мін. ${product.ReorderLevel}</span>
+                  <span class="table__stock">${product.unitsInStock}</span>
+                  <span class="table__subtext">мін. ${product.reorderLevel}</span>
                 </td>
                 <td class="table__td">
                   <span class="status-chip ${
-                    product.Discontinued
+                    product.discontinued
                       ? "status-chip_off"
-                      : product.UnitsInStock <= product.ReorderLevel
+                      : product.unitsInStock <= product.reorderLevel
                         ? "status-chip_reorder"
                         : "status-chip_ok"
                   }">
                     ${
-                      product.Discontinued
+                      product.discontinued
                         ? "Знято з продажу"
-                        : product.UnitsInStock <= product.ReorderLevel
+                        : product.needsReorder()
                           ? "Потребує дозамовлення"
                           : "У наявності"
                     }
