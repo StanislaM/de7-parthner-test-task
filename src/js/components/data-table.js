@@ -32,7 +32,14 @@ export default class DataTable {
             ${this.products
               .filter((product) => {
                 for (let filter in this.filters) {
-                  if (product[filter] !== this.filters[filter]) {
+                  if (this.filters[filter] === null) {
+                    continue;
+                  }
+                  if (filter === "ProductName") {
+                    return product.ProductName.toLowerCase().includes(
+                      this.filters.ProductName.toLowerCase(),
+                    );
+                  } else if (product[filter] !== this.filters[filter]) {
                     return false;
                   }
                 }

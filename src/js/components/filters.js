@@ -6,11 +6,16 @@ export default class Filters {
   }
 
   hydrateFilters = () => {
+    // Get elements
     const resetButton = document.querySelector("#reset-filters");
     const filtersSelect = document.querySelector("#categories");
+    const seacrhBar = document.querySelector("#search");
 
+    // Hydrate reset button
     resetButton.addEventListener("click", () => {
+      // Remove filters
       filtersSelect.value = "all";
+      seacrhBar.value = "";
       this.dataTable.setFilters(null);
       // Rerender
       this.root.removeChild(
@@ -19,11 +24,28 @@ export default class Filters {
       this.root.appendChild(this.dataTable.render());
     });
 
+    // Hydrate category select
     filtersSelect.addEventListener("change", (e) => {
+      // Apply filters
       this.dataTable.setFilters(
         e.currentTarget.value === "all"
-          ? null
-          : { CategoryName: e.currentTarget.value },
+          ? { ...this.dataTable.filters, CategoryName: null }
+          : { ...this.dataTable.filters, CategoryName: e.currentTarget.value },
+      );
+      // Rerender
+      this.root.removeChild(
+        document.querySelector("#data-table").parentElement.parentElement,
+      );
+      this.root.appendChild(this.dataTable.render());
+    });
+
+    // Hydrate search
+    seacrhBar.addEventListener("change", (e) => {
+      // Apply filters
+      this.dataTable.setFilters(
+        e.target.value === ""
+          ? { ...this.dataTable.filters, ProductName: null }
+          : { ...this.dataTable.filters, ProductName: e.currentTarget.value },
       );
       // Rerender
       this.root.removeChild(
@@ -48,8 +70,8 @@ export default class Filters {
                 placeholder="Напр. chai або queso"
                 class="input"
                 type="text"
-                name="seacrh"
-                id="seacrh"
+                name="search"
+                id="search"
               />
             </div>
           </div>
