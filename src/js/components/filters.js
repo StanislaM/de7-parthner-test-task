@@ -16,7 +16,9 @@ export default class Filters {
     // Hydrate reset button
     resetButton.addEventListener("click", () => {
       // Remove filters
-      filtersSelect.value = "all";
+      if (filtersSelect) {
+        filtersSelect.value = "all";
+      }
       seacrhBar.value = "";
       this.dataTable.setFilters(null);
       this.dataTable.resetSorting();
@@ -29,22 +31,27 @@ export default class Filters {
         .replaceWith(this.dataTable.render());
     });
 
-    // Hydrate category select
-    filtersSelect.addEventListener("change", (e) => {
-      // Apply filters
-      this.dataTable.setFilters(
-        e.currentTarget.value === "all"
-          ? { ...this.dataTable.filters, CategoryName: null }
-          : { ...this.dataTable.filters, CategoryName: e.currentTarget.value },
-      );
-      // Update stats
-      this.remains.calcStats(this.dataTable.filterProducts());
-      // Rerender
-      this.root.querySelector("#remains").replaceWith(this.remains.render());
-      this.root
-        .querySelector("#data-table")
-        .replaceWith(this.dataTable.render());
-    });
+    if (filtersSelect) {
+      // Hydrate category select
+      filtersSelect.addEventListener("change", (e) => {
+        // Apply filters
+        this.dataTable.setFilters(
+          e.currentTarget.value === "all"
+            ? { ...this.dataTable.filters, CategoryName: null }
+            : {
+                ...this.dataTable.filters,
+                CategoryName: e.currentTarget.value,
+              },
+        );
+        // Update stats
+        this.remains.calcStats(this.dataTable.filterProducts());
+        // Rerender
+        this.root.querySelector("#remains").replaceWith(this.remains.render());
+        this.root
+          .querySelector("#data-table")
+          .replaceWith(this.dataTable.render());
+      });
+    }
 
     // Hydrate search
     seacrhBar.addEventListener("input", (e) => {
