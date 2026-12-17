@@ -49,9 +49,9 @@ export default class Filters {
     seacrhBar.addEventListener("input", (e) => {
       // Apply filters
       this.dataTable.setFilters(
-        e.target.value === ""
+        e.target.value.trim() === ""
           ? { ...this.dataTable.filters, ProductName: null }
-          : { ...this.dataTable.filters, ProductName: e.currentTarget.value },
+          : { ...this.dataTable.filters, ProductName: e.target.value.trim() },
       );
       // Update stats
       this.remains.calcStats(this.dataTable.filterProducts());
@@ -90,11 +90,13 @@ export default class Filters {
             <div class="filters__categories">
               <select id="categories" class="select">
                 <option value="all">Усі категорії</option>
-                ${this.categories.map(
-                  (category) => `
+                ${this.categories
+                  .map(
+                    (category) => `
                   <option value="${category.CategoryName}">${category.CategoryName}</option>
                 `,
-                )}
+                  )
+                  .join("")}
 
               </select>
             </div>
