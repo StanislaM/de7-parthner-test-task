@@ -23,10 +23,9 @@ export default class Filters {
       this.remains.calcStats(this.dataTable.products);
       // Rerender
       this.root.querySelector("#remains").replaceWith(this.remains.render());
-      this.root.removeChild(
-        document.querySelector("#data-table").parentElement.parentElement,
-      );
-      this.root.appendChild(this.dataTable.render());
+      this.root
+        .querySelector("#data-table")
+        .replaceWith(this.dataTable.render());
     });
 
     // Hydrate category select
@@ -41,10 +40,9 @@ export default class Filters {
       this.remains.calcStats(this.dataTable.filterProducts());
       // Rerender
       this.root.querySelector("#remains").replaceWith(this.remains.render());
-      this.root.removeChild(
-        document.querySelector("#data-table").parentElement.parentElement,
-      );
-      this.root.appendChild(this.dataTable.render());
+      this.root
+        .querySelector("#data-table")
+        .replaceWith(this.dataTable.render());
     });
 
     // Hydrate search
@@ -59,10 +57,9 @@ export default class Filters {
       this.remains.calcStats(this.dataTable.filterProducts());
       // Rerender
       this.root.querySelector("#remains").replaceWith(this.remains.render());
-      this.root.removeChild(
-        document.querySelector("#data-table").parentElement.parentElement,
-      );
-      this.root.appendChild(this.dataTable.render());
+      this.root
+        .querySelector("#data-table")
+        .replaceWith(this.dataTable.render());
     });
   };
 
