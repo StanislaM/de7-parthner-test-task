@@ -90,9 +90,10 @@ export default class DataTable {
   render = () => {
     const el = document.createElement("section");
     el.className = "section";
+    el.id = "data-table";
     el.innerHTML = `
       <div class="container">
-        <table class="table" id="data-table">
+        <table class="table" >
           <thead class="table__head">
             <tr>
               <th class="table__th">Назва</th>

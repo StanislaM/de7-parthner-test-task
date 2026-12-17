@@ -49,9 +49,12 @@ export default class Filters {
     seacrhBar.addEventListener("input", (e) => {
       // Apply filters
       this.dataTable.setFilters(
-        e.target.value.trim() === ""
+        e.currentTarget.value.trim() === ""
           ? { ...this.dataTable.filters, ProductName: null }
-          : { ...this.dataTable.filters, ProductName: e.target.value.trim() },
+          : {
+              ...this.dataTable.filters,
+              ProductName: e.currentTarget.value.trim(),
+            },
       );
       // Update stats
       this.remains.calcStats(this.dataTable.filterProducts());
