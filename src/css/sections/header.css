@@ -43,4 +43,41 @@
     color: var(--on-dark-muted);
     margin-right: 16px;
   }
+
+  /* sm: title block and actions on separate rows */
+  @media (max-width: 767px) {
+    .header__wrapper {
+      flex-wrap: wrap;
+      row-gap: 12px;
+    }
+
+    .header__info,
+    .header__actions {
+      flex-basis: 100%;
+    }
+
+    /* Time on the left, button on the right */
+    .header__actions {
+      justify-content: space-between;
+    }
+
+    .header__logo {
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+  }
+
+  /* xs: hide secondary text, icon-only update button */
+  @media (max-width: 479px) {
+    .header__subtitle,
+    .header__button-text {
+      display: none;
+    }
+
+    .header__button {
+      width: var(--control-h);
+      padding-inline: 0;
+      justify-content: center;
+    }
+  }
 }
