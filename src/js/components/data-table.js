@@ -123,44 +123,45 @@ export default class DataTable {
               .toSorted(this.compareProducts)
               .map(
                 (product) => `
-              <tr class="table__row ${
-                product.discontinued
-                  ? "table__row_off"
-                  : product.needsReorder()
-                    ? "table__row_reorder"
-                    : ""
-              }">
-                <td class="table__td table__name">${product.productName}</td>
-                <td class="table__td">${product.categoryName}</td>
-                <td class="table__td">
-                  ${product.supplierName}
-                  <span class="table__subtext">${product.country}</span>
-                </td>
-                <td class="table__td table__td_numeric">$${product.unitPrice.toFixed(2)}</td>
-                <td class="table__td table__td_numeric">
-                  <span class="table__stock">${product.unitsInStock}</span>
-                  <span class="table__subtext">мін. ${product.reorderLevel}</span>
-                </td>
-                <td class="table__td">
-                  <span class="status-chip ${
+                  <tr class="table__row ${
                     product.discontinued
-                      ? "status-chip_off"
-                      : product.unitsInStock <= product.reorderLevel
-                        ? "status-chip_reorder"
-                        : "status-chip_ok"
+                      ? "table__row_off"
+                      : product.needsReorder()
+                        ? "table__row_reorder"
+                        : ""
                   }">
-                    ${
-                      product.discontinued
-                        ? "Знято з продажу"
-                        : product.needsReorder()
-                          ? "Потребує дозамовлення"
-                          : "У наявності"
-                    }
-                  </span>
-                </td>
-              </tr>
-            `,
-              )}
+                    <td class="table__td table__name">${product.productName}</td>
+                    <td class="table__td">${product.categoryName}</td>
+                    <td class="table__td">
+                      ${product.supplierName}
+                      <span class="table__subtext">${product.country}</span>
+                    </td>
+                    <td class="table__td table__td_numeric">$${product.unitPrice.toFixed(2)}</td>
+                    <td class="table__td table__td_numeric">
+                      <span class="table__stock">${product.unitsInStock}</span>
+                      <span class="table__subtext">мін. ${product.reorderLevel}</span>
+                    </td>
+                    <td class="table__td">
+                      <span class="status-chip ${
+                        product.discontinued
+                          ? "status-chip_off"
+                          : product.unitsInStock <= product.reorderLevel
+                            ? "status-chip_reorder"
+                            : "status-chip_ok"
+                      }">
+                        ${
+                          product.discontinued
+                            ? "Знято з продажу"
+                            : product.needsReorder()
+                              ? "Потребує дозамовлення"
+                              : "У наявності"
+                        }
+                      </span>
+                    </td>
+                  </tr>
+                `,
+              )
+              .join("")}
             
           </tbody>
         </table>
