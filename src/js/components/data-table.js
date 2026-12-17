@@ -5,7 +5,7 @@ export default class DataTable {
 
   render = () => {
     const el = document.createElement("section");
-    el.className = "section data-table";
+    el.className = "section";
     el.innerHTML = `
       <div class="container">
         <table class="table" id="data-table">

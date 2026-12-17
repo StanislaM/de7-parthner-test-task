@@ -14,15 +14,17 @@ export default async function init() {
 
   // Fetching data
   let err = null;
-  const res = await fetchProducts();
-
-  root.innerHTML = "";
-
-  // Error displaying
-  if (err) {
+  let res = null;
+  try {
+    res = await fetchProducts();
+  } catch (err) {
+    // Error displaying
+    root.innerHTML = "";
     root.appendChild(new ErrorCard(err).render());
     return console.log(err);
   }
+
+  root.innerHTML = "";
 
   // Create table
   root.appendChild(new DataTable(res).render());
