@@ -4,7 +4,7 @@
 
 - This project doesn't use any **frameworks**, **libraries**, **bundlers**, **build tools**. To run the app, you need to start static local server, because this app uses **type="module"** script tag.
 - Use VS Code extension: **Live Server** or install **Python** and run `python -m http.server 8000` inside root folder along with `index.html`. Python server available at `http://localhost:8000`. Live Server opens the page by itself.
-- Also there is a **github pages** preview:
+- Also there is a **github pages** [preview](https://stanislam.github.io/de7-parthner-test-task/)
 
 ## What's done / missing
 
