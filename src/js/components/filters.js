@@ -17,6 +17,7 @@ export default class Filters {
       filtersSelect.value = "all";
       seacrhBar.value = "";
       this.dataTable.setFilters(null);
+      this.dataTable.resetSorting();
       // Rerender
       this.root.removeChild(
         document.querySelector("#data-table").parentElement.parentElement,

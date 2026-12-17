@@ -21,6 +21,24 @@ export default class DataTable {
     }
   };
 
+  resetSorting = () => {
+    this.sorting = { field: null, direction: null };
+  };
+
+  // Direction for the button's data-direction attribute ("" if column isn't sorted)
+  getSortDirection = (field) => {
+    return this.sorting.field === field ? this.sorting.direction : "";
+  };
+
+  // Comparator for toSorted(); 0 keeps the original order (sort is stable)
+  compareProducts = (a, b) => {
+    const { field, direction } = this.sorting;
+    if (!field) return 0;
+
+    const diff = a[field] - b[field];
+    return direction === "asc" ? diff : -diff;
+  };
+
   // Table is re-created on every render, so listeners are attached to the new element
   hydrateSorting = (el) => {
     const sortButtons = el.querySelectorAll("[data-sort-field]");
@@ -28,8 +46,8 @@ export default class DataTable {
     sortButtons.forEach((button) => {
       button.addEventListener("click", () => {
         this.setSorting(button.dataset.sortField);
-        // TODO: re-render with sorted products
-        console.log(this.sorting);
+        // Swap this table section for a freshly rendered (sorted) one
+        el.replaceWith(this.render());
       });
     });
   };
@@ -46,12 +64,22 @@ export default class DataTable {
               <th class="table__th">Категорія</th>
               <th class="table__th">Постачальник</th>
               <th class="table__th table__th_numeric table__th_sortable">
-                <button type="button" class="table__sort" data-sort-field="unitPrice">
+                <button
+                  type="button"
+                  class="table__sort"
+                  data-sort-field="unitPrice"
+                  data-direction="${this.getSortDirection("unitPrice")}"
+                >
                   Ціна
                 </button>
               </th>
               <th class="table__th table__th_numeric table__th_sortable">
-                <button type="button" class="table__sort" data-sort-field="unitsInStock">
+                <button
+                  type="button"
+                  class="table__sort"
+                  data-sort-field="unitsInStock"
+                  data-direction="${this.getSortDirection("unitsInStock")}"
+                >
                   Залишок
                 </button>
               </th>
@@ -92,6 +120,7 @@ export default class DataTable {
 
                 return true;
               })
+              .toSorted(this.compareProducts)
               .map(
                 (product) => `
               <tr class="table__row ${

@@ -40,6 +40,14 @@
   margin-left: 4px;
 }
 
+.table__sort[data-direction='asc']::after {
+  content: '↑';
+}
+
+.table__sort[data-direction='desc']::after {
+  content: '↓';
+}
+
 .table__td {
   padding: 12px 16px;
   border-bottom: 1px solid var(--line);
