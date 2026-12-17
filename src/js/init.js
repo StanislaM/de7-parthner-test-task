@@ -1,6 +1,7 @@
-import { fetchData } from "./api.js";
+import { fetchProducts } from "./api.js";
 import Loader from "./components/loader.js";
 import ErrorCard from "./components/error-card.js";
+import DataTable from "./components/data-table.js";
 
 export default async function init() {
   // Get root element where all content will be rendered
@@ -9,23 +10,22 @@ export default async function init() {
   root.innerHTML = "";
 
   // Create loader
-  const loader = new Loader().render();
-  root.appendChild(loader);
+  root.appendChild(new Loader().render());
 
   // Fetching data
   let err = null;
-  const res = await fetchData().catch((e) => {
-    // If smth went wrong
-    err = e;
-  });
+  const res = await fetchProducts();
 
-  root.removeChild(loader);
+  root.innerHTML = "";
 
   // Error displaying
   if (err) {
     root.appendChild(new ErrorCard(err).render());
     return console.log(err);
   }
+
+  // Create table
+  root.appendChild(new DataTable(res).render());
 
   console.log(res);
 }
