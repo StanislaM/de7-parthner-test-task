@@ -110,7 +110,7 @@ export default class Filters {
               </div>
             `
               : `
-              <div class="filters__error">Failed to load categories</div>
+              <div class="filters__error">Не вдалось завантажити категорії</div>
             `
           }
 
